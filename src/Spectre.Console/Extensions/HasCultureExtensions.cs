@@ -15,7 +15,7 @@ namespace Spectre.Console
         /// <param name="obj">The object to set the culture for.</param>
         /// <param name="culture">The culture to set.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static T SetCulture<T>(this T obj, CultureInfo culture)
+        public static T Culture<T>(this T obj, CultureInfo culture)
             where T : class, IHasCulture
         {
             if (obj is null)
@@ -39,16 +39,15 @@ namespace Spectre.Console
         /// <param name="obj">The object to set the culture for.</param>
         /// <param name="name">The culture to set.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static T SetCulture<T>(this T obj, string name)
+        public static T Culture<T>(this T obj, string name)
             where T : class, IHasCulture
         {
-            if (obj is null)
+            if (name is null)
             {
-                throw new ArgumentNullException(nameof(obj));
+                throw new ArgumentNullException(nameof(name));
             }
 
-            obj.Culture = CultureInfo.GetCultureInfo(name);
-            return obj;
+            return Culture(obj, CultureInfo.GetCultureInfo(name));
         }
 
         /// <summary>
@@ -56,18 +55,12 @@ namespace Spectre.Console
         /// </summary>
         /// <typeparam name="T">An object type with a culture.</typeparam>
         /// <param name="obj">The object to set the culture for.</param>
-        /// <param name="name">The culture to set.</param>
+        /// <param name="culture">The culture to set.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static T SetCulture<T>(this T obj, int name)
+        public static T Culture<T>(this T obj, int culture)
             where T : class, IHasCulture
         {
-            if (obj is null)
-            {
-                throw new ArgumentNullException(nameof(obj));
-            }
-
-            obj.Culture = CultureInfo.GetCultureInfo(name);
-            return obj;
+            return Culture(obj, CultureInfo.GetCultureInfo(culture));
         }
     }
 }

@@ -14,7 +14,7 @@ namespace Spectre.Console
         /// <param name="style">The style.</param>
         /// <param name="color">The foreground color.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static Style WithForeground(this Style style, Color color)
+        public static Style Foreground(this Style style, Color color)
         {
             if (style is null)
             {
@@ -34,7 +34,7 @@ namespace Spectre.Console
         /// <param name="style">The style.</param>
         /// <param name="color">The background color.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static Style WithBackground(this Style style, Color color)
+        public static Style Background(this Style style, Color color)
         {
             if (style is null)
             {
@@ -54,7 +54,7 @@ namespace Spectre.Console
         /// <param name="style">The style.</param>
         /// <param name="decoration">The text decoration.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static Style WithDecoration(this Style style, Decoration decoration)
+        public static Style Decoration(this Style style, Decoration decoration)
         {
             if (style is null)
             {
@@ -74,7 +74,7 @@ namespace Spectre.Console
         /// <param name="style">The style.</param>
         /// <param name="link">The link.</param>
         /// <returns>The same instance so that multiple calls can be chained.</returns>
-        public static Style WithLink(this Style style, string link)
+        public static Style Link(this Style style, string link)
         {
             if (style is null)
             {
